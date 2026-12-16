@@ -70,7 +70,7 @@ jobs:
     concurrency:
       group: ${{ needs.changes.outputs.code == 'true' && format('ios-{0}-lint-{1}', github.ref, matrix.demo) || format('ios-skip-{0}-lint-{1}', github.run_id, matrix.demo) }}
       cancel-in-progress: false
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-w14' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -94,7 +94,7 @@ jobs:
     concurrency:
       group: ${{ needs.changes.outputs.code == 'true' && format('ios-{0}-framework-{1}', github.ref, matrix.demo) || format('ios-skip-{0}-framework-{1}', github.run_id, matrix.demo) }}
       cancel-in-progress: false
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-w14' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -169,7 +169,7 @@ jobs:
     concurrency:
       group: ${{ needs.changes.outputs.code == 'true' && format('ios-{0}-unit-tests-{1}', github.ref, matrix.demo) || format('ios-skip-{0}-unit-tests-{1}', github.run_id, matrix.demo) }}
       cancel-in-progress: false
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-w14' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -199,7 +199,7 @@ jobs:
     concurrency:
       group: ${{ needs.changes.outputs.code == 'true' && format('ios-{0}-carthage-{1}', github.ref, matrix.demo) || format('ios-skip-{0}-carthage-{1}', github.run_id, matrix.demo) }}
       cancel-in-progress: false
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-w14' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -227,7 +227,7 @@ jobs:
     concurrency:
       group: ${{ needs.changes.outputs.code == 'true' && format('ios-{0}-examples-{1}', github.ref, matrix.demo) || format('ios-skip-{0}-examples-{1}', github.run_id, matrix.demo) }}
       cancel-in-progress: false
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26-w14' }}
     timeout-minutes: 60
     # [EN] The SwiftPM demos block like the others since 2026-12-02: the split into Swift and C targets (docs/Swift-Migration.md) made
     #      the package build, and all three passed on 73a0f774 and locally. Earlier they were allowed to fail until the core was all Swift.
